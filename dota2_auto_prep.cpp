@@ -40,6 +40,9 @@
 #include <vector>
 
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #endif
@@ -614,6 +617,7 @@ static void manage_custom_loadouts(Config& cfg) {
 
 static void calibrate_coords(Config& cfg) {
 #ifndef _WIN32
+    (void)cfg;
     std::cout << "Live mouse capture is built for Windows Win32.\n"
                  "You can edit normalized coordinates (0.0-1.0) in "
               << CONFIG_FILE << ".\n";
